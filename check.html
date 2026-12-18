@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Arcade check</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:system-ui,sans-serif;background:#12101f;color:#eee;max-width:640px;margin:30px auto;padding:0 16px;line-height:1.5}.ok{color:#8dffb0}.no{color:#ff8a8a}code{background:#2a2552;padding:2px 6px;border-radius:6px}li{margin:6px 0}</style></head><body>
+<h2>Arcade file check</h2><p>This page lives at:<br><code id="loc"></code></p><p>It looks for these files <b>in the same folder</b>:</p><ul id="list"><li>Checking...</li></ul><p id="verdict"></p>
+<script>
+document.getElementById('loc').textContent=location.href;
+var files=['index.html','gnomageddon.html','echolocked.html','hearthwood.html'],ul=document.getElementById('list'),bad=0,left=files.length;ul.innerHTML='';
+files.forEach(function(f){var li=document.createElement('li');li.textContent=f+' ...';ul.appendChild(li);
+ fetch(f+'?x='+Date.now()).then(function(r){return r.text().then(function(t){var good=r.ok&&t.indexOf('<')>=0&&t.length>2000;if(!good)bad++;li.innerHTML=f+' &mdash; '+(good?'<span class="ok">found ('+Math.round(t.length/1024)+' KB)</span>':'<span class="no">MISSING or empty (status '+r.status+')</span>')})}).catch(function(e){bad++;li.innerHTML=f+' &mdash; <span class="no">could not load ('+e.message+')</span>'}).then(function(){if(--left===0)document.getElementById('verdict').innerHTML=bad?'<b class="no">'+bad+' file(s) missing.</b> Upload them into the same folder as this page, with exactly these names (all lowercase).':'<b class="ok">All files found.</b> Open <a style="color:#7fe3ff" href="index.html">index.html</a> to see the arcade.'});});
+</script></body></html>
